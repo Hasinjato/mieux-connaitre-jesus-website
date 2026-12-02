@@ -40,7 +40,7 @@ export default function Hero() {
         <div className="animate-fade-up text-center md:text-left">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-xs font-medium tracking-wide text-gold-300">
             <CrossIcon className="h-3.5 w-3.5" />
-            Application Android · Gratuite · Open source
+            Application Android · Gratuite
           </p>
           <h1 className="font-display text-4xl font-semibold leading-[1.1] text-parchment sm:text-5xl md:text-6xl">
             Une méditation chaque jour pour{' '}

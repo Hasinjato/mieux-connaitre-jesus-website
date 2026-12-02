@@ -1,5 +1,5 @@
 export const GITHUB_REPO = 'https://github.com/Hasinjato/mieux_connaitre_jesus';
-export const DOWNLOAD_URL = `${GITHUB_REPO}/releases/latest/download/app-release.apk`;
+export const DOWNLOAD_URL = 'https://github.com/Hasinjato/mieux_connaitre_jesus/releases/download/1.0.0/app-debug.apk';
 export const ISSUES_URL = `${GITHUB_REPO}/issues`;
 export const APP_ICON_URL =
   'https://raw.githubusercontent.com/Hasinjato/mieux_connaitre_jesus/main/connaitreJesus.jpg';
