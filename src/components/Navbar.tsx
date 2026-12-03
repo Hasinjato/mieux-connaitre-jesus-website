@@ -9,11 +9,17 @@ type Theme = 'dark' | 'light';
 function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'dark';
-    return window.localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    const stored = window.localStorage.getItem('theme');
+    if (stored) return stored === 'light' ? 'light' : 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    if (theme === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
     window.localStorage.setItem('theme', theme);
   }, [theme]);
 

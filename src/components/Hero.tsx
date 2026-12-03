@@ -36,6 +36,8 @@ function RealAppPreview() {
           <img
             src={SCREENSHOTS[2].src}
             alt="Écran d'accueil réel de l'application Mieux Connaître Jésus"
+            width={SCREENSHOTS[2].width}
+            height={SCREENSHOTS[2].height}
             className="block aspect-[1/1.98] w-full object-cover object-top"
           />
         </div>

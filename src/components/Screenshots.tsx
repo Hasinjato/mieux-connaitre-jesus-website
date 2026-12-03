@@ -101,6 +101,8 @@ export default function Screenshots() {
               <img
                 src={SCREENSHOTS[2].src}
                 alt={SCREENSHOTS[2].alt}
+                width={SCREENSHOTS[2].width}
+                height={SCREENSHOTS[2].height}
                 className="mx-auto block max-h-[620px] w-full object-contain transition duration-500 group-hover:scale-[1.02]"
               />
               <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/95 dark:bg-spiritual-900/85 px-4 py-2 text-xs font-medium text-spiritual-700 dark:text-spiritual-300 opacity-0 backdrop-blur transition group-hover:opacity-100">
@@ -143,6 +145,8 @@ export default function Screenshots() {
                 <img
                   src={screenshot.src}
                   alt={screenshot.alt}
+                  width={screenshot.width}
+                  height={screenshot.height}
                   loading="lazy"
                   className="block aspect-[1/1.8] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                 />
@@ -198,6 +202,8 @@ export default function Screenshots() {
             <img
               src={SCREENSHOTS[selectedIndex].src}
               alt={SCREENSHOTS[selectedIndex].alt}
+              width={SCREENSHOTS[selectedIndex].width}
+              height={SCREENSHOTS[selectedIndex].height}
               className="min-h-0 max-h-[calc(92vh-48px)] max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <p className="mt-3 text-center text-sm text-spiritual-400">{SCREENSHOTS[selectedIndex].label}</p>
