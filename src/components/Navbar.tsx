@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { CrossIcon } from './ui';
 import { DOWNLOAD_URL, NAV_LINKS } from '../data';
+import { gsap } from 'gsap';
 
 type Theme = 'dark' | 'light';
 
@@ -34,6 +35,8 @@ function ThemeToggle() {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const navLinksRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,6 +44,38 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuRef.current) return;
+
+    if (open) {
+      gsap.fromTo(
+        mobileMenuRef.current,
+        { opacity: 0, y: -20 },
+        { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+      );
+      gsap.fromTo(
+        mobileMenuRef.current.querySelectorAll('a, div'),
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, delay: 0.1, ease: 'power2.out' }
+      );
+    } else {
+      gsap.to(mobileMenuRef.current, { opacity: 0, y: -20, duration: 0.2, ease: 'power2.in' });
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!navLinksRef.current) return;
+
+    const links = navLinksRef.current.querySelectorAll('a');
+    gsap.fromTo(
+      links,
+      { opacity: 0, y: -10 },
+      { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, delay: 0.2, ease: 'power2.out' }
+    );
+  }, []);
+
+  const toggleMenu = () => setOpen((prev) => !prev);
 
   return (
     <header
@@ -60,12 +95,12 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div ref={navLinksRef} className="hidden md:flex items-center gap-8 font-display">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-spiritual-600 dark:text-spiritual-400 hover:text-gold-600 dark:hover:text-gold-400 transition-colors"
+              className="text-sm font-medium text-spiritual-600 dark:text-spiritual-400 hover:text-gold-600 dark:hover:text-gold-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 after:transition-all hover:after:w-full"
             >
               {link.label}
             </a>
@@ -83,19 +118,23 @@ export default function Navbar() {
         </div>
 
         <button
-          onClick={() => setOpen(!open)}
+          onClick={toggleMenu}
           className="md:hidden p-2 text-spiritual-700 dark:text-spiritual-300"
           aria-label="Ouvrir le menu"
+          aria-expanded={open}
         >
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="md:hidden bg-white/95 dark:bg-spiritual-950/95 backdrop-blur-md border-t border-spiritual-200 dark:border-spiritual-800">
+        <div
+          ref={mobileMenuRef}
+          className="md:hidden bg-white/95 dark:bg-spiritual-950/95 backdrop-blur-md border-t border-spiritual-200 dark:border-spiritual-800"
+        >
           <div className="px-6 py-4 flex flex-col gap-1">
             <div className="flex items-center justify-between border-b border-spiritual-200 dark:border-spiritual-800 py-3">
-              <span className="text-sm text-spiritual-600 dark:text-spiritual-400">Apparence</span>
+              <span className="text-sm font-medium text-spiritual-600 dark:text-spiritual-400">Apparence</span>
               <ThemeToggle />
             </div>
             {NAV_LINKS.map((link) => (
@@ -103,7 +142,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 text-spiritual-700 dark:text-spiritual-300 hover:text-gold-600 dark:hover:text-gold-400 border-b border-spiritual-200 dark:border-spiritual-800 transition-colors"
+                className="py-3 font-medium text-spiritual-700 dark:text-spiritual-300 hover:text-gold-600 dark:hover:text-gold-400 border-b border-spiritual-200 dark:border-spiritual-800 transition-colors"
               >
                 {link.label}
               </a>

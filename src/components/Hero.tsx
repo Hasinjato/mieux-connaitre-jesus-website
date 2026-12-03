@@ -1,12 +1,37 @@
+import { useEffect, useRef } from 'react';
 import { Bell, ShieldCheck, Star } from 'lucide-react';
 import { AndroidIcon, CrossIcon } from './ui';
 import { DOWNLOAD_URL, SCREENSHOTS } from '../data';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function RealAppPreview() {
+  const phoneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!phoneRef.current) return;
+
+    gsap.to(phoneRef.current, {
+      y: -8,
+      duration: 3,
+      ease: 'power1.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+
+    gsap.fromTo(
+      phoneRef.current.querySelector('.phone-frame'),
+      { scale: 1 },
+      { scale: 1.01, duration: 3, ease: 'power1.inOut', yoyo: true, repeat: -1 },
+    );
+  }, []);
+
   return (
-    <div className="relative mx-auto w-64 sm:w-72 animate-float-slow">
+    <div ref={phoneRef} className="relative mx-auto w-64 sm:w-72">
       <div className="absolute -inset-8 rounded-full bg-gold-500/20 blur-3xl" />
-      <div className="relative rounded-[2.5rem] border border-gold-300/35 bg-spiritual-50 dark:bg-spiritual-900 p-3 shadow-2xl shadow-spiritual-500/10 dark:shadow-black/50">
+      <div className="phone-frame relative rounded-[2.5rem] border border-gold-300/35 bg-spiritual-50 dark:bg-spiritual-900 p-3 shadow-2xl shadow-spiritual-500/10 dark:shadow-black/50">
         <div className="overflow-hidden rounded-[2rem] bg-parchment dark:bg-spiritual-800">
           <img
             src={SCREENSHOTS[2].src}
@@ -28,6 +53,55 @@ function RealAppPreview() {
 }
 
 export default function Hero() {
+  const textRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        textRef.current?.querySelector('.hero-badge'),
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+      );
+
+      gsap.fromTo(
+        textRef.current?.querySelector('h1'),
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, delay: 0.1, ease: 'power2.out' },
+      );
+
+      gsap.fromTo(
+        textRef.current?.querySelector('p'),
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, delay: 0.2, ease: 'power2.out' },
+      );
+
+      gsap.fromTo(
+        textRef.current?.querySelectorAll('.hero-cta a'),
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, delay: 0.3, ease: 'power2.out' },
+      );
+
+      gsap.fromTo(
+        textRef.current?.querySelectorAll('.hero-stats span'),
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, delay: 0.5, ease: 'power2.out' },
+      );
+
+      gsap.fromTo(
+        phoneRef.current,
+        { opacity: 0, x: 50 },
+        { opacity: 1, x: 0, duration: 1, delay: 0.2, ease: 'power2.out' },
+      );
+    }, textRef.current);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="accueil" className="relative overflow-hidden pb-20 pt-28 md:pb-28 md:pt-40">
       <div className="pointer-events-none absolute inset-0">
@@ -37,8 +111,8 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:px-8 md:grid-cols-2">
-        <div className="animate-fade-up text-center md:text-left">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-50/50 dark:bg-gold-900/20 px-4 py-1.5 text-xs font-medium tracking-wide text-gold-700 dark:text-gold-300">
+        <div ref={textRef} className="text-center md:text-left">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-50/50 dark:bg-gold-900/20 px-4 py-1.5 text-xs font-medium tracking-wide text-gold-700 dark:text-gold-300 hero-badge">
             <CrossIcon className="h-3.5 w-3.5" />
             Application Android · Gratuite
           </p>
@@ -53,7 +127,7 @@ export default function Hero() {
             rappel personnalisé, widget d'accueil et suivi de lecture. Entièrement hors ligne,
             sur votre téléphone Android.
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row md:justify-start">
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row md:justify-start hero-cta">
             <a
               href={DOWNLOAD_URL}
               target="_blank"
@@ -70,7 +144,7 @@ export default function Hero() {
               Voir les captures réelles
             </a>
           </div>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-spiritual-500 dark:text-spiritual-400 md:justify-start">
+          <div ref={statsRef} className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-spiritual-500 dark:text-spiritual-400 md:justify-start hero-stats">
             <span className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-gold-600 dark:text-gold-400" />
               Sans collecte de données
@@ -86,7 +160,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up" style={{ animationDelay: '200ms' }}>
+        <div ref={phoneRef} className="relative">
           <RealAppPreview />
         </div>
       </div>

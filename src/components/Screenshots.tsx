@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Reveal, SectionHeading } from './ui';
 import { SCREENSHOTS } from '../data';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Screenshots() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -25,6 +31,48 @@ export default function Screenshots() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
+  }, [selectedIndex]);
+
+  useEffect(() => {
+    if (!gridRef.current) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        gridRef.current!.querySelectorAll('button'),
+        { opacity: 0, y: 30, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: gridRef.current, start: 'top 80%' } },
+      );
+    }, gridRef.current);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (!modalRef.current || selectedIndex === null) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    gsap.fromTo(
+      modalRef.current,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.3, ease: 'power2.out' },
+    );
+
+    gsap.fromTo(
+      modalRef.current.querySelector('img'),
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1, duration: 0.4, delay: 0.1, ease: 'power2.out' },
+    );
+
+    gsap.fromTo(
+      modalRef.current.querySelectorAll('button'),
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, delay: 0.2, ease: 'power2.out' },
+    );
   }, [selectedIndex]);
 
   return (
@@ -84,7 +132,7 @@ export default function Screenshots() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div ref={gridRef} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {SCREENSHOTS.map((screenshot, index) => (
             <Reveal key={screenshot.src} delay={(index % 4) * 60}>
               <button
@@ -109,6 +157,7 @@ export default function Screenshots() {
 
       {selectedIndex !== null && (
         <div
+          ref={modalRef}
           role="dialog"
           aria-modal="true"
           aria-label={SCREENSHOTS[selectedIndex].label}
