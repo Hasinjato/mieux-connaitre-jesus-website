@@ -114,13 +114,13 @@ export const FEATURES: Feature[] = [
       'Une réflexion spirituelle pour chaque jour de l\'année, tirée du livre « Ouvrez le trésor », avec son titre, son verset biblique et son texte complet.',
   },
   {
-    icon: 'BellRing',
+    icon: 'Bell',
     title: 'Rappel quotidien personnalisable',
     description:
       'Choisissez l\'heure de votre rappel — 6 h 00, 7 h 30, 20 h 00… — et recevez une notification qui vous invite à lire la méditation du jour.',
   },
   {
-    icon: 'LayoutGrid',
+    icon: 'CalendarDays',
     title: 'Widget sur votre écran d\'accueil',
     description:
       'Le verset et le titre de la méditation du jour s\'affichent directement sur le bureau de votre téléphone, même sans ouvrir l\'application.',
@@ -132,7 +132,7 @@ export const FEATURES: Feature[] = [
       'Visualisez vos lectures, distinguez les jours lus des jours à venir, et suivez votre progression sur les 365 lectures — simplement, sans culpabiliser.',
   },
   {
-    icon: 'Heart',
+    icon: 'HeartHandshake',
     title: 'Favoris, marque-pages et notes',
     description:
       'Retenez les méditations qui vous touchent, enregistrez plusieurs marque-pages et ajoutez des notes personnelles. Tout reste sur votre appareil.',

@@ -2,27 +2,112 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --color-primary: 124 58 237;
+    --color-primary-foreground: 255 255 255;
+    --color-secondary: 167 139 250;
+    --color-secondary-foreground: 15 23 42;
+    --color-accent: 161 98 7;
+    --color-accent-foreground: 255 255 255;
+    --color-background: 250 245 255;
+    --color-foreground: 76 29 149;
+    --color-card: 255 255 255;
+    --color-card-foreground: 76 29 149;
+    --color-muted: 236 238 249;
+    --color-muted-foreground: 71 85 105;
+    --color-border: 221 214 254;
+    --color-ring: 124 58 237;
+  }
+
+  .dark {
+    --color-primary: 167 139 250;
+    --color-primary-foreground: 15 23 42;
+    --color-secondary: 124 58 237;
+    --color-secondary-foreground: 255 255 255;
+    --color-accent: 250 204 21;
+    --color-accent-foreground: 15 23 42;
+    --color-background: 22 27 34;
+    --color-foreground: 245 240 255;
+    --color-card: 30 35 42;
+    --color-card-foreground: 245 240 255;
+    --color-muted: 51 65 85;
+    --color-muted-foreground: 148 163 184;
+    --color-border: 71 85 105;
+    --color-ring: 167 139 250;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
-  @apply bg-night-950 text-parchment font-sans antialiased;
+  @apply bg-spiritual-50 text-spiritual-900 font-body antialiased;
   transition: background-color 300ms ease, color 300ms ease;
 }
 
-::selection {
-  @apply bg-gold-400 text-night-950;
+.dark body {
+  @apply bg-spiritual-950 text-spiritual-50;
 }
 
+::selection {
+  @apply bg-gold-500/30 text-spiritual-900;
+}
+
+.dark ::selection {
+  @apply bg-gold-400/40 text-spiritual-50;
+}
+
+/* Focus styles */
+:focus-visible {
+  @apply outline-none ring-2 ring-offset-2 ring-spiritual-500 ring-offset-spiritual-50;
+}
+
+.dark :focus-visible {
+  @apply ring-spiritual-400 ring-offset-spiritual-950;
+}
+
+/* Reveal animations */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(20px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
+
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: none;
+  }
+}
+
+/* Ornament divider */
+.ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .ornament::before,
@@ -31,54 +116,94 @@ body {
   display: inline-block;
   width: 48px;
   height: 1px;
-  vertical-align: middle;
   background: linear-gradient(to right, transparent, theme('colors.gold.500'), transparent);
 }
-.ornament::after {
-  margin-left: 12px;
-}
-.ornament::before {
-  margin-right: 12px;
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-html[data-theme='light'] body {
-  background-color: #f4efe7;
-  color: #16252c;
+::-webkit-scrollbar-track {
+  @apply bg-spiritual-100;
 }
 
-html[data-theme='light'] [class*='bg-night-950'],
-html[data-theme='light'] [class*='bg-night-900'],
-html[data-theme='light'] [class*='bg-night-800'],
-html[data-theme='light'] [class*='bg-night-700'],
-html[data-theme='light'] [class*='bg-night-600'] {
-  background-color: rgba(255, 252, 246, 0.82) !important;
+.dark ::-webkit-scrollbar-track {
+  @apply bg-spiritual-900;
 }
 
-html[data-theme='light'] [class*='from-night-800'] {
-  --tw-gradient-from: #fffdf8 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: #eee7dc var(--tw-gradient-to-position) !important;
+::-webkit-scrollbar-thumb {
+  @apply bg-spiritual-300 rounded-full;
 }
 
-html[data-theme='light'] [class*='to-night-950'] {
-  --tw-gradient-to: #eee7dc var(--tw-gradient-to-position) !important;
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-spiritual-700;
 }
 
-html[data-theme='light'] [class*='text-parchment'] {
-  color: #26383f !important;
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-spiritual-400;
 }
 
-html[data-theme='light'] [class*='border-white'] {
-  border-color: rgba(25, 47, 56, 0.14) !important;
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-spiritual-600;
 }
 
-html[data-theme='light'] [class*='bg-white'] {
-  background-color: rgba(25, 47, 56, 0.055) !important;
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
-html[data-theme='light'] [class*='shadow-black'] {
-  --tw-shadow-color: rgba(34, 45, 48, 0.14) !important;
+/* Text selection */
+::selection {
+  background-color: rgb(124 58 237 / 0.3);
+  color: inherit;
 }
 
-html[data-theme='light'] header[class*='bg-night-950'] {
-  background-color: rgba(244, 239, 231, 0.92) !important;
+/* Reduce motion for float animation */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Utility for gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-spiritual-700 via-gold-600 to-spiritual-700 bg-clip-text text-transparent;
+}
+
+.dark .gradient-text {
+  @apply from-spiritual-300 via-gold-400 to-spiritual-300;
+}
+
+/* Container utility */
+.container-page {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Section spacing */
+.section {
+  @apply py-20 md:py-28 lg:py-32;
+}
+
+/* Card base styles */
+.card-base {
+  @apply bg-white dark:bg-spiritual-900/80 rounded-2xl border border-spiritual-200 dark:border-spiritual-800 shadow-md dark:shadow-lg transition-all duration-300;
+}
+
+.card-base:hover {
+  @apply shadow-xl dark:shadow-[0_20px_25px_rgba(0,0,0,0.3)] -translate-y-1;
+}
+
+/* Button base styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-600 px-8 py-4 font-semibold text-spiritual-950 shadow-lg shadow-gold-500/25 hover:bg-gold-500 hover:shadow-gold-500/30 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-spiritual-950;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-spiritual-500 px-8 py-4 font-semibold text-spiritual-700 hover:bg-spiritual-50 dark:border-spiritual-400 dark:text-spiritual-300 dark:hover:bg-spiritual-900/50 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-spiritual-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-spiritual-950;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold-500 px-8 py-4 font-semibold text-gold-700 hover:bg-gold-500/10 dark:border-gold-400 dark:text-gold-300 dark:hover:bg-gold-500/20 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-spiritual-950;
 }

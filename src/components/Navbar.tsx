@@ -24,7 +24,7 @@ function ThemeToggle() {
       onClick={() => setTheme(isLight ? 'dark' : 'light')}
       aria-label={isLight ? 'Activer le mode sombre' : 'Activer le mode clair'}
       title={isLight ? 'Mode sombre' : 'Mode clair'}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-parchment transition hover:border-gold-400/60 hover:text-gold-300"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-spiritual-200/30 dark:border-spiritual-700/30 text-spiritual-700 dark:text-spiritual-300 transition hover:border-gold-400/60 hover:text-gold-400"
     >
       {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
     </button>
@@ -46,13 +46,13 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-night-950/90 backdrop-blur-md shadow-lg shadow-black/20'
+          ? 'bg-white/90 dark:bg-spiritual-950/90 backdrop-blur-md shadow-lg shadow-spiritual-500/10 dark:shadow-spiritual-900/30'
           : 'bg-transparent'
       }`}
     >
-      <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-16 md:h-20">
-        <a href="#accueil" className="flex items-center gap-2.5 text-parchment">
-          <span className="flex items-center justify-center w-9 h-9 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400">
+      <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16 md:h-20">
+        <a href="#accueil" className="flex items-center gap-2.5 text-spiritual-900 dark:text-spiritual-50">
+          <span className="flex items-center justify-center w-9 h-9 rounded-full bg-gold-100 dark:bg-gold-900/30 border border-gold-300 dark:border-gold-700/50 text-gold-600 dark:text-gold-400">
             <CrossIcon className="w-4 h-4" />
           </span>
           <span className="font-display text-lg font-semibold tracking-wide">
@@ -65,7 +65,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-parchment/70 hover:text-gold-300 transition-colors"
+              className="text-sm text-spiritual-600 dark:text-spiritual-400 hover:text-gold-600 dark:hover:text-gold-400 transition-colors"
             >
               {link.label}
             </a>
@@ -75,7 +75,7 @@ export default function Navbar() {
             href={DOWNLOAD_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-night-950 hover:bg-gold-400 transition-colors shadow-lg shadow-gold-500/20"
+            className="inline-flex items-center gap-2 rounded-full bg-gold-600 px-5 py-2.5 text-sm font-semibold text-spiritual-950 hover:bg-gold-500 transition-colors shadow-lg shadow-gold-500/25"
           >
             <Download className="w-4 h-4" />
             Télécharger
@@ -84,7 +84,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 text-parchment"
+          className="md:hidden p-2 text-spiritual-700 dark:text-spiritual-300"
           aria-label="Ouvrir le menu"
         >
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -92,10 +92,10 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="md:hidden bg-night-950/95 backdrop-blur-md border-t border-white/5">
+        <div className="md:hidden bg-white/95 dark:bg-spiritual-950/95 backdrop-blur-md border-t border-spiritual-200 dark:border-spiritual-800">
           <div className="px-6 py-4 flex flex-col gap-1">
-            <div className="flex items-center justify-between border-b border-white/5 py-3">
-              <span className="text-sm text-parchment/70">Apparence</span>
+            <div className="flex items-center justify-between border-b border-spiritual-200 dark:border-spiritual-800 py-3">
+              <span className="text-sm text-spiritual-600 dark:text-spiritual-400">Apparence</span>
               <ThemeToggle />
             </div>
             {NAV_LINKS.map((link) => (
@@ -103,7 +103,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 text-parchment/80 hover:text-gold-300 border-b border-white/5 transition-colors"
+                className="py-3 text-spiritual-700 dark:text-spiritual-300 hover:text-gold-600 dark:hover:text-gold-400 border-b border-spiritual-200 dark:border-spiritual-800 transition-colors"
               >
                 {link.label}
               </a>
@@ -113,10 +113,10 @@ export default function Navbar() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-3 text-sm font-semibold text-night-950"
+              className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gold-600 px-5 py-3 text-sm font-semibold text-spiritual-950 hover:bg-gold-500 transition-colors"
             >
               <Download className="w-4 h-4" />
-              Télécharger l’application
+              Télécharger l'application
             </a>
           </div>
         </div>

@@ -15,6 +15,13 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -22,8 +29,9 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
     );
+
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -43,23 +51,29 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
+  align = 'center',
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  align?: 'center' | 'left';
 }) {
+  const alignClasses = align === 'left' ? 'text-left max-w-2xl' : 'text-center max-w-3xl mx-auto';
+
   return (
-    <div className="text-center max-w-2xl mx-auto mb-14 px-4">
-      <p className="text-gold-400 uppercase tracking-[0.25em] text-xs font-semibold mb-4">
+    <div className={`${alignClasses} mb-14 px-4`}>
+      <p className="text-gold-600 dark:text-gold-400 uppercase tracking-[0.25em] text-xs font-semibold mb-4">
         {eyebrow}
       </p>
-      <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight text-parchment">
+      <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight text-spiritual-900 dark:text-spiritual-50">
         {title}
       </h2>
-      <div className="ornament my-5 text-gold-500 text-sm">
+      <div className="ornament my-6 text-gold-500">
         <CrossIcon />
       </div>
-      {subtitle && <p className="text-parchment/60 leading-relaxed">{subtitle}</p>}
+      {subtitle && (
+        <p className="mt-6 text-lg text-spiritual-600 dark:text-spiritual-400 leading-relaxed font-body">{subtitle}</p>
+      )}
     </div>
   );
 }
@@ -82,5 +96,30 @@ export function CrossIcon({ className = 'inline-block w-4 h-4' }: { className?: 
         strokeLinecap="round"
       />
     </svg>
+  );
+}
+
+export function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = scrollTop / docHeight;
+      setProgress(scrollPercent);
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
+  return (
+    <div
+      className="fixed top-0 left-0 h-1 bg-gradient-to-r from-spiritual-500 to-gold-500 z-50 origin-left transform transition-transform duration-100"
+      style={{ transform: `scaleX(${progress})` }}
+      aria-hidden="true"
+    />
   );
 }

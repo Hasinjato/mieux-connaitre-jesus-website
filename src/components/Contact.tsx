@@ -18,27 +18,27 @@ export default function Contact() {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-white/10 bg-night-950/70 px-4 py-3 text-sm text-parchment placeholder:text-parchment/35 outline-none transition-colors focus:border-gold-500/60 focus:ring-1 focus:ring-gold-500/40';
+    'w-full rounded-xl border border-spiritual-200 dark:border-spiritual-700 bg-white dark:bg-spiritual-900 px-4 py-3 text-sm text-spiritual-900 dark:text-spiritual-50 placeholder:text-spiritual-400 dark:placeholder:text-spiritual-500 outline-none transition-colors focus:border-gold-500/60 focus:ring-1 focus:ring-gold-500/40';
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-night-900/50">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="bg-spiritual-50 dark:bg-spiritual-950 py-20 md:py-28">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Contact"
             title="Écrivez-nous"
-            subtitle="Une question, une suggestion ou une remarque sur l’application ? Envoyez-nous un message, nous serons heureux de vous lire."
+            subtitle="Une question, une suggestion ou une remarque sur l'application ? Envoyez-nous un message, nous serons heureux de vous lire."
           />
         </Reveal>
 
         <Reveal delay={100}>
           <form
             onSubmit={mailto}
-            className="rounded-3xl border border-white/8 bg-night-900/70 p-7 md:p-9 space-y-5"
+            className="rounded-3xl border border-spiritual-200 dark:border-spiritual-800 bg-white dark:bg-spiritual-900 p-7 md:p-9 space-y-5"
           >
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-parchment/80">
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-spiritual-700 dark:text-spiritual-300">
                   Votre nom
                 </label>
                 <input
@@ -52,7 +52,7 @@ export default function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-parchment/80">
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-spiritual-700 dark:text-spiritual-300">
                   Votre adresse e-mail
                 </label>
                 <input
@@ -67,7 +67,7 @@ export default function Contact() {
               </div>
             </div>
             <div>
-              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-parchment/80">
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-spiritual-700 dark:text-spiritual-300">
                 Votre message
               </label>
               <textarea
@@ -76,20 +76,20 @@ export default function Contact() {
                 rows={6}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Bonjour, je souhaiterais vous faire part d’une suggestion…"
+                placeholder="Bonjour, je souhaiterais vous faire part d'une suggestion…"
                 className={`${inputClass} resize-none`}
               />
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-gold-500 px-8 py-4 font-semibold text-night-950 shadow-lg shadow-gold-500/20 hover:bg-gold-400 transition-colors"
+              className="btn-primary w-full"
             >
               <Send className="w-4 h-4" />
               Envoyer le message
             </button>
-            <p className="flex items-center justify-center gap-2 text-xs text-parchment/45">
+            <p className="flex items-center justify-center gap-2 text-xs text-spiritual-500 dark:text-spiritual-400">
               <Mail className="w-3.5 h-3.5" />
-              Votre messagerie s’ouvrira pour envoyer le message à {CONTACT_EMAIL}
+              Votre messagerie s'ouvrira pour envoyer le message à {CONTACT_EMAIL}
             </p>
           </form>
         </Reveal>
